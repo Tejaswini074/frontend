@@ -11,28 +11,54 @@ export default function DrawerLayout() {
                 drawerActiveTintColor: "#2563eb",
             }}
             >
-                <Drawer.Screen name="dashboard/index" options={{
+                <Drawer.Screen name="dashboard" options={{
                     title: "Dashboard",
                     drawerIcon: ({ color, size }) => (
-                        <Ionicons
-                            name="grid-outline"
-                            size={size}
-                            color={color}
-                        />
+                        <Ionicons name="speedometer-outline" size={size} color={color} />
                     ),
                 }}
                 />
 
-                <Drawer.Screen name="addproduct" options={{
-                    title: "Add Product",
+                <Drawer.Screen name="products" options={{
+                    title: "Products",
                     drawerIcon: ({ color, size }) => (
-                        <Ionicons name="add-circle-outline"
-                            size={size}
-                            color={color}
-                        />
+                        <Ionicons name="cube-outline" size={size} color={color} />
                     ),
                 }}
                 />
+
+                <Drawer.Screen name="products/add" options={{
+                    title: "Add Product",
+                    drawerIcon: ({ color, size }) => (
+                        <Ionicons name="add-circle-outline" size={size} color={color} />
+                    ),
+                }}
+                />
+
+                <Drawer.Screen name="orders" options={{
+                    title: "Orders",
+                    drawerIcon: ({ color, size }) => (
+                        <Ionicons name="receipt-outline" size={size} color={color} />
+                    ),
+                }}
+                />
+
+                <Drawer.Screen name="customers" options={{
+                    title: "Customers",
+                    drawerIcon: ({ color, size }) => (
+                        <Ionicons name="people-outline" size={size} color={color} />
+                    ),
+                }}
+                />
+
+                <Drawer.Screen name="settings" options={{
+                    title: "Settings",
+                    drawerIcon: ({ color, size }) => (
+                        <Ionicons name="settings-outline" size={size} color={color} />
+                    ),
+                }}
+                />
+
             </Drawer>
         </GestureHandlerRootView>
     );

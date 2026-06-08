@@ -1,0 +1,71 @@
+import React, { useEffect } from "react";
+import { View, Text, StyleSheet, ActivityIndicator, StatusBar } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+
+export default function SplashScreen() {
+  const router = useRouter();
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      router.replace("/(auth)/login");
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, [router]);
+
+  return (
+    <View style={styles.container}>
+      <StatusBar barStyle="light-content" backgroundColor="#1D4ED8" />
+
+      <View style={styles.logoContainer}>
+        <Ionicons name="bag-handle-outline" size={72} color="#2563EB" />
+      </View>
+
+      <Text style={styles.title}>Picker E-Commerce</Text>
+      <Text style={styles.subtitle}>Admin dashboard for inventory, orders, and customers</Text>
+
+      <ActivityIndicator size="large" color="#2563EB" style={styles.loader} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#EFF6FF",
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 24,
+  },
+  logoContainer: {
+    width: 140,
+    height: 140,
+    borderRadius: 20,
+    backgroundColor: "#FFFFFF",
+    justifyContent: "center",
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOpacity: 0.1,
+    shadowRadius: 20,
+    elevation: 8,
+    marginBottom: 24,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: "800",
+    color: "#1E3A8A",
+    marginBottom: 10,
+    textAlign: "center",
+  },
+  subtitle: {
+    fontSize: 16,
+    color: "#475569",
+    textAlign: "center",
+    lineHeight: 24,
+    marginBottom: 30,
+  },
+  loader: {
+    marginTop: 16,
+  },
+});

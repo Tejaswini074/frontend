@@ -1,6 +1,6 @@
 {
   "name": "picker-app",
-  "type": "commonjs" ,
+  "type": "commonjs",
   "main": "expo-router/entry",
   "version": "1.0.0",
   "scripts": {

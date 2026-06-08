@@ -1,21 +1,3 @@
-import { Redirect } from "expo-router";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useEffect, useState } from "react";
+import SplashScreen from "@/src/screens/SplashScreen";
 
-export default function Index() {
-  const [isLoggedIn, setIsLoggedIn] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    const checkLogin = async () => {
-      const value = await AsyncStorage.getItem("isLoggedIn");
-      setIsLoggedIn(value === "true");
-    };
-    checkLogin();
-  }, []);
-
-  if (isLoggedIn === null) return null;
-
-  return (
-    <Redirect href={isLoggedIn ? "/" : "/login"} />
-  );
-}
+export default SplashScreen;

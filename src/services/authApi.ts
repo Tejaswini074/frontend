@@ -1,11 +1,9 @@
-import axios from "axios";
-
-const BASE_URL = "http://192.168.22.45:5000"; 
+import { api } from "./api";
 
 export const signupApi = (email: string, password: string) => {
-  return axios.post(`${BASE_URL}/auth/signup`, { email, password });
+  return api.post("/auth/signup", { email, password });
 };
 
 export const loginApi = (email: string, password: string) => {
-  return axios.post(`${BASE_URL}/auth/login`, { email, password });
+  return api.post("/auth/login", { email, password });
 };
