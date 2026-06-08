@@ -8,14 +8,20 @@ import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
+  const isDark = colorScheme === 'dark';
 
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+
+<Tabs
+  screenOptions={{
+    headerShown: false,
+    tabBarStyle: {
+      backgroundColor: isDark ? '#000' : '#fff',
+    },
+    tabBarActiveTintColor: isDark ? '#60a5fa' : 'blue',
+    tabBarInactiveTintColor: 'gray',
+  }}
+>
       <Tabs.Screen
         name="index"
         options={{
