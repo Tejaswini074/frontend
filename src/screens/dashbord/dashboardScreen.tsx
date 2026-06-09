@@ -2,13 +2,11 @@ import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from "react-nati
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
-import {
-
-  RefreshControl,
-  Alert,
-} from "react-native";
+import { RefreshControl, Alert, } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { api } from "../../services/api";
+
+
 type DashboardStats = {
   totalOrders: number;
   totalProducts: number;
@@ -16,11 +14,10 @@ type DashboardStats = {
   totalRevenue: number;
   pendingOrders: number;
 };
+
 export default function Dashboard() {
   const router = useRouter();
-
   const [refreshing, setRefreshing] = useState(false);
-
   const [stats, setStats] = useState<DashboardStats>({
     totalOrders: 0,
     totalProducts: 0,
@@ -55,37 +52,20 @@ export default function Dashboard() {
   };
 
   return (
-    <ScrollView
-      style={styles.container}
-      showsVerticalScrollIndicator={false}
-      refreshControl={
-        <RefreshControl
-          refreshing={refreshing}
-          onRefresh={onRefresh}
-        />
+    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
       }
     >
       {/* HEADER */}
       <View style={styles.header}>
         <View>
-          <Text style={styles.greeting}>
-            Welcome back,
-          </Text>
+          <Text style={styles.greeting}> Welcome back, </Text>
 
-          <Text style={styles.username}>
-            Picker Admin
-          </Text>
+          <Text style={styles.username}> Admin  </Text>
         </View>
 
-        <TouchableOpacity
-          style={styles.profileBtn}
-          onPress={handleLogout}
-        >
-          <Ionicons
-            name="log-out-outline"
-            size={30}
-            color="#EF4444"
-          />
+        <TouchableOpacity style={styles.profileBtn} onPress={handleLogout}        >
+          <Ionicons name="log-out-outline" size={30} color="#EF4444" />
         </TouchableOpacity>
       </View>
 
@@ -105,25 +85,15 @@ export default function Dashboard() {
           </Text>
         </View>
 
-        <Ionicons
-          name="trending-up-outline"
-          size={45}
-          color="#fff"
-        />
+        <Ionicons name="trending-up-outline" size={45} color="#fff" />
       </View>
 
       {/* OVERVIEW */}
-      <Text style={styles.sectionTitle}>
-        Overview
-      </Text>
+      <Text style={styles.sectionTitle}> Overview </Text>
 
       <View style={styles.statsRow}>
         <View style={styles.statCard}>
-          <Ionicons
-            name="receipt-outline"
-            size={30}
-            color="#2563EB"
-          />
+          <Ionicons name="receipt-outline" size={30} color="#2563EB" />
 
           <Text style={styles.statNumber}>
             {stats.totalOrders}
@@ -135,11 +105,7 @@ export default function Dashboard() {
         </View>
 
         <View style={styles.statCard}>
-          <Ionicons
-            name="cube-outline"
-            size={30}
-            color="#10B981"
-          />
+          <Ionicons name="cube-outline" size={30} color="#10B981" />
 
           <Text style={styles.statNumber}>
             {stats.totalProducts}
@@ -153,11 +119,7 @@ export default function Dashboard() {
 
       <View style={styles.statsRow}>
         <View style={styles.statCard}>
-          <Ionicons
-            name="people-outline"
-            size={30}
-            color="#F59E0B"
-          />
+          <Ionicons name="people-outline" size={30} color="#F59E0B" />
 
           <Text style={styles.statNumber}>
             {stats.totalCustomers}
@@ -169,11 +131,7 @@ export default function Dashboard() {
         </View>
 
         <View style={styles.statCard}>
-          <Ionicons
-            name="time-outline"
-            size={30}
-            color="#EF4444"
-          />
+          <Ionicons name="time-outline" size={30} color="#EF4444" />
 
           <Text style={styles.statNumber}>
             {stats.pendingOrders}
@@ -191,57 +149,29 @@ export default function Dashboard() {
       </Text>
 
       <View style={styles.actionsContainer}>
-        <TouchableOpacity
-          style={styles.actionCard}
-          onPress={() => router.push("/products")}
-        >
-          <Ionicons
-            name="cube-outline"
-            size={34}
-            color="#2563EB"
-          />
+        <TouchableOpacity style={styles.actionCard} onPress={() => router.push("/(drawer)/(products)")}        >
+          <Ionicons name="cube-outline" size={34} color="#2563EB" />
           <Text style={styles.actionText}>
             Products
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.actionCard}
-          onPress={() => router.push("/products/add")}
-        >
-          <Ionicons
-            name="add-circle-outline"
-            size={34}
-            color="#10B981"
-          />
+        <TouchableOpacity style={styles.actionCard} onPress={() => router.push("/(drawer)/(products)/add")}        >
+          <Ionicons name="add-circle-outline" size={34} color="#10B981" />
           <Text style={styles.actionText}>
             Add Product
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.actionCard}
-          onPress={() => router.push("/orders")}
-        >
-          <Ionicons
-            name="receipt-outline"
-            size={34}
-            color="#F59E0B"
-          />
+        <TouchableOpacity style={styles.actionCard} onPress={() => router.push("/(drawer)/(orders)")}        >
+          <Ionicons name="receipt-outline" size={34} color="#F59E0B" />
           <Text style={styles.actionText}>
             Orders
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.actionCard}
-          onPress={() => router.push("/customers")}
-        >
-          <Ionicons
-            name="people-outline"
-            size={34}
-            color="#EF4444"
-          />
+        <TouchableOpacity style={styles.actionCard} onPress={() => router.push("/(drawer)/(customers)")}        >
+          <Ionicons name="people-outline" size={34} color="#EF4444" />
           <Text style={styles.actionText}>
             Customers
           </Text>
@@ -254,11 +184,7 @@ export default function Dashboard() {
       </Text>
 
       <View style={styles.activityCard}>
-        <Ionicons
-          name="receipt-outline"
-          size={24}
-          color="#2563EB"
-        />
+        <Ionicons name="receipt-outline" size={24} color="#2563EB" />
         <View style={styles.activityText}>
           <Text style={styles.activityTitle}>
             New Order Received
@@ -271,11 +197,7 @@ export default function Dashboard() {
       </View>
 
       <View style={styles.activityCard}>
-        <Ionicons
-          name="cube-outline"
-          size={24}
-          color="#10B981"
-        />
+        <Ionicons name="cube-outline" size={24} color="#10B981" />
         <View style={styles.activityText}>
           <Text style={styles.activityTitle}>
             Product Added

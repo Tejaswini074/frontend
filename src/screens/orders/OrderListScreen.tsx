@@ -52,7 +52,7 @@ export default function OrdersListScreen() {
   const renderOrder = ({ item }: { item: Order }) => {
     const statusColor = getStatusColor(item.status);
     return (
-      <TouchableOpacity style={styles.card} onPress={() => router.push(`/orders/details?orderId=${encodeURIComponent(item.orderId)}`)}>
+      <TouchableOpacity style={styles.card} onPress={() => router.push(`/?orderId=${encodeURIComponent(item.orderId)}`)}>
         <View style={styles.cardHeader}>
           <View style={styles.iconBadge}>
             <Ionicons name="receipt-outline" size={24} color="#3B82F6" />

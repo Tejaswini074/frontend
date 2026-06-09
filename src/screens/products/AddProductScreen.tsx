@@ -31,7 +31,7 @@ export default function AddProduct() {
       });
 
       Alert.alert("Success", "Product added successfully.", [
-        { text: "OK", onPress: () => router.replace("/products") },
+        { text: "OK", onPress: () => router.replace("/(drawer)/(products)/add") },
       ]);
     } catch (error) {
       console.warn(error);
@@ -43,9 +43,15 @@ export default function AddProduct() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Text style={styles.heading}>Add Product</Text>
-          <Text style={styles.subHeading}>Enter the product details to list a new item.</Text>
+          <TouchableOpacity onPress={() => router.back()}>
+            <Ionicons name="chevron-back" size={28} color="#1E40AF" />
+          </TouchableOpacity>
+          <View>
+            <Text style={styles.heading}>Add Product</Text>
+            <Text style={styles.subHeading}>Enter the product details to list a new item.</Text>
+          </View>
         </View>
+
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Product Image</Text>
@@ -100,13 +106,15 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   heading: {
-    fontSize: 30,
-    fontWeight: "700",
+    fontSize: 28,
+    fontWeight: "800",
     color: "#111827",
   },
   subHeading: {
     color: "#6B7280",
     marginTop: 4,
+    fontSize: 14,
+    fontWeight: "500",
   },
   card: {
     backgroundColor: "#FFFFFF",

@@ -1,3 +1,3 @@
 
-import LoginScreen from "../../src/screens/auth/loginScreen"; 
+import LoginScreen from "../loginScreen"; 
 export default LoginScreen;

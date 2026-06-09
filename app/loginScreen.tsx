@@ -1,9 +1,9 @@
 import { Text, View, TouchableOpacity, Image } from "react-native";
-import CustomInput from "../../components/CustomInput";
-import CustomButton from "../../components/CustomButton";
+import CustomInput from "../src/components/CustomInput";
+import CustomButton from "../src/components/CustomButton";
 import { useState } from "react";
 import { useRouter } from "expo-router";
-import { loginApi } from "../../services/authApi";
+import { loginApi } from "../src/services/authApi";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function LoginScreen() {
@@ -30,7 +30,7 @@ export default function LoginScreen() {
           }}
           className="w-28 h-28 self-center mb-5 rounded-3xl"
         />
-        <Text className="text-3xl font-bold mb-2 text-center text-slate-900">Picker Admin</Text>
+        <Text className="text-3xl font-bold mb-2 text-center text-slate-900"> Admin</Text>
         <Text className="text-sm text-center text-slate-500 mb-6">Sign in to manage products, orders, and customers.</Text>
 
         <CustomInput placeholder="Email" value={email} onChangeText={setEmail} keyboardType="email-address" />

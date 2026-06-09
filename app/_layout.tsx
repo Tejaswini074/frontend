@@ -9,7 +9,7 @@ export default function RootLayout() {
     <ThemeProvider value={DefaultTheme}>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(auth)" />
-        <Stack.Screen name="(drawer)" /> 
+        <Stack.Screen name="(drawer)" />
       </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>

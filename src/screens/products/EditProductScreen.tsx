@@ -67,7 +67,7 @@ export default function EditProductScreen() {
         description,
       });
       Alert.alert("Success", "Product updated successfully.", [
-        { text: "OK", onPress: () => router.replace("/products") },
+        { text: "OK", onPress: () => router.replace("/(drawer)/(products)") },
       ]);
     } catch (error) {
       console.warn(error);
@@ -89,7 +89,7 @@ export default function EditProductScreen() {
           try {
             await api.delete(`/products/${productId}`);
             Alert.alert("Deleted", "Product removed from inventory.", [
-              { text: "OK", onPress: () => router.replace("/products") },
+              { text: "OK", onPress: () => router.replace("/(drawer)/(products)") },
             ]);
           } catch (error) {
             console.warn(error);
@@ -152,8 +152,16 @@ export default function EditProductScreen() {
             <Ionicons name="information-circle-outline" size={24} color="#3B82F6" />
             <Text style={styles.sectionTitle}>Details</Text>
           </View>
-          <TextInput style={styles.input} placeholder="Product Name" placeholderTextColor="#D1D5DB" value={name} onChangeText={setName} />
-          <TextInput style={styles.input} placeholder="Category" placeholderTextColor="#D1D5DB" value={category} onChangeText={setCategory} />
+          <TextInput style={styles.input}
+            placeholder="Product Name"
+            placeholderTextColor="#D1D5DB"
+            value={name}
+            onChangeText={setName} />
+          <TextInput style={styles.input}
+            placeholder="Category"
+            placeholderTextColor="#D1D5DB"
+            value={category}
+            onChangeText={setCategory} />
         </View>
 
         <View style={styles.card}>
@@ -161,8 +169,18 @@ export default function EditProductScreen() {
             <Ionicons name="pricetag-outline" size={24} color="#3B82F6" />
             <Text style={styles.sectionTitle}>Pricing</Text>
           </View>
-          <TextInput style={styles.input} placeholder="Price (₹)" placeholderTextColor="#D1D5DB" keyboardType="decimal-pad" value={price} onChangeText={setPrice} />
-          <TextInput style={styles.input} placeholder="Discount (₹)" placeholderTextColor="#D1D5DB" keyboardType="decimal-pad" value={discount} onChangeText={setDiscount} />
+          <TextInput style={styles.input}
+            placeholder="Price (₹)"
+            placeholderTextColor="#D1D5DB"
+            keyboardType="decimal-pad"
+            value={price}
+            onChangeText={setPrice} />
+          <TextInput style={styles.input}
+            placeholder="Discount (₹)"
+            placeholderTextColor="#D1D5DB"
+            keyboardType="decimal-pad"
+            value={discount}
+            onChangeText={setDiscount} />
         </View>
 
         <View style={styles.card}>
