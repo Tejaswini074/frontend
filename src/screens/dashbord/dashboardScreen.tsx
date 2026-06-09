@@ -149,28 +149,28 @@ export default function Dashboard() {
       </Text>
 
       <View style={styles.actionsContainer}>
-        <TouchableOpacity style={styles.actionCard} onPress={() => router.push("/(drawer)/(products)")}        >
+        <TouchableOpacity style={styles.actionCard} onPress={() => router.push("/(drawer)/(tabs)/ProductList")}        >
           <Ionicons name="cube-outline" size={34} color="#2563EB" />
           <Text style={styles.actionText}>
             Products
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.actionCard} onPress={() => router.push("/(drawer)/(products)/add")}        >
+        <TouchableOpacity style={styles.actionCard} onPress={() => router.push("/(drawer)/products/add")}        >
           <Ionicons name="add-circle-outline" size={34} color="#10B981" />
           <Text style={styles.actionText}>
             Add Product
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.actionCard} onPress={() => router.push("/(drawer)/(orders)")}        >
+        <TouchableOpacity style={styles.actionCard} onPress={() => router.push("/(drawer)/(tabs)/OrdersList")}        >
           <Ionicons name="receipt-outline" size={34} color="#F59E0B" />
           <Text style={styles.actionText}>
             Orders
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.actionCard} onPress={() => router.push("/(drawer)/(customers)")}        >
+        <TouchableOpacity style={styles.actionCard} onPress={() => router.push("/(drawer)/customer")}        >
           <Ionicons name="people-outline" size={34} color="#EF4444" />
           <Text style={styles.actionText}>
             Customers
@@ -334,4 +334,23 @@ const styles = StyleSheet.create({
     color: "#6B7280",
     marginTop: 3,
   },
+
+  growthContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+
+  growthText: {
+    color: "#FFF",
+    marginLeft: 5,
+  },
+
+
+  statsGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+  },
+
+
 });
