@@ -91,30 +91,27 @@ export default function DrawerLayout() {
                 <Drawer.Screen
                     name="OrderDetails"
                     options={{
-                        drawerItemStyle: { display: "none" },
-                        headerShown: false,
+                        drawerItemStyle: { display: "none" }, headerShown: false,
                     }}
                 />
 
                 <Drawer.Screen
                     name="CustomerDetails"
                     options={{
-                        drawerItemStyle: { display: "none" },
-                        headerShown: false,
+                        drawerItemStyle: { display: "none" }, headerShown: false,
                     }}
                 />
 
                 <Drawer.Screen
                     name="products/add"
                     options={{
-                        drawerItemStyle: { display: "none" },
-                        headerShown: false,
+                        drawerItemStyle: { display: "none" }, headerShown: false,
                     }}
                 />
 
                 <Drawer.Screen
                     name="products/edit"
-                    options={{ drawerItemStyle: { display: "none" },   headerShown: false,}}
+                    options={{ drawerItemStyle: { display: "none" }, headerShown: false, }}
                 />
             </Drawer>
         </GestureHandlerRootView>
