@@ -1,9 +1,11 @@
+import ScreenHeader from "@/src/components/ScreenHeader";
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 
 export default function HelpCenterScreen() {
   return (
     <View style={styles.container}>
+      <ScreenHeader />
       <Text style={styles.title}>Help Center</Text>
 
       <View style={styles.card}>

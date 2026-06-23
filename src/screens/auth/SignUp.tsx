@@ -25,9 +25,10 @@ export default function SignUp() {
       <View className="w-full max-w-md bg-white p-6 rounded-3xl shadow-xl border border-slate-200">
         <Image
           source={{
-            uri: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=160&q=80",
+            uri: "https://cdn-icons-png.flaticon.com/512/295/295128.png",
           }}
-          className="w-28 h-28 self-center mb-5 rounded-3xl"
+          style={{ width: 120, height: 120, alignSelf: "center", marginBottom: 20, }}
+          resizeMode="contain"
         />
 
         <Text className="text-3xl font-bold mb-2 text-center text-slate-900">Create your account</Text>

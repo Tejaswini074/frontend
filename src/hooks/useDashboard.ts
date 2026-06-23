@@ -1,31 +1,28 @@
 import { useEffect, useState } from "react";
-import { getDashboard } from "../services/dashboardServices";
+import { api } from "../services/api";
 
 export const useDashboard = () => {
-  const [data, setData] = useState<any>();
-  const [loading, setLoading] =
-    useState(true);
+  const [data, setData] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
 
-  const fetchDashboard = async () => {
+  const loadDashboard = async () => {
     try {
-      const result =
-        await getDashboard();
-
-      setData(result);
-    } catch (err) {
-      console.log(err);
+      const response = await api.get("/dashboard");
+      setData(response.data);
+    } catch (error) {
+      console.log(error);
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchDashboard();
+    loadDashboard();
   }, []);
 
   return {
     data,
     loading,
-    refresh: fetchDashboard,
+    reload: loadDashboard,
   };
 };

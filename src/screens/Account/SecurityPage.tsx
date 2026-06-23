@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from "react-native";
+import ScreenHeader from "../../components/ScreenHeader"
 
 export default function SecurityScreen() {
   const [password, setPassword] = useState("");
 
   return (
     <View style={styles.container}>
+      <ScreenHeader />
       <Text style={styles.title}>Security Settings</Text>
 
       <TextInput

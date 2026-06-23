@@ -1,2 +1,2 @@
-import LanguageScreen from "@/src/screens/settings/LanguagePage";
+import LanguageScreen from "@/src/screens/Account/LanguagePage";
 export default LanguageScreen;

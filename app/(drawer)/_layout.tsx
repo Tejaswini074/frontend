@@ -1,117 +1,196 @@
 import { Drawer } from "expo-router/drawer";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { Ionicons } from "@expo/vector-icons";
+import CustomDrawer from "../../src/components/CustomDrawer";
 
 export default function DrawerLayout() {
     return (
         <GestureHandlerRootView style={{ flex: 1 }}>
             <Drawer
+                drawerContent={(props) => (
+                    <CustomDrawer {...props} />
+                )}
                 screenOptions={{
-                    headerStyle: {
-                        backgroundColor: "#2563EB",
-                    },
+                    headerStyle: { backgroundColor: "#2563EB", },
                     headerTintColor: "#FFFFFF",
-                    drawerStyle: {
-                        width: 300,
-                        backgroundColor: "#FFFFFF",
-                    },
+                    drawerStyle: { width: 300, backgroundColor: "#FFFFFF", },
                     drawerActiveTintColor: "#2563EB",
                     drawerActiveBackgroundColor: "#DBEAFE",
                     drawerInactiveTintColor: "#64748B",
-                    drawerLabelStyle: {
-                        fontSize: 16,
-                        fontWeight: "600",
-                        marginLeft: -10,
-                    },
+                    drawerLabelStyle: { fontSize: 16, fontWeight: "600", },
                 }}
             >
-                {/* Main App (Tabs) */}
+                {/* Main Tabs */}
+
                 <Drawer.Screen
                     name="(tabs)"
                     options={{
-                        title: "Home",
+                        title: "Dashboard",
                         drawerIcon: ({ color, size }) => (
-                            <Ionicons name="grid-outline" size={size} color={color} />
+                            <Ionicons
+                                name="grid-outline"
+                                size={size}
+                                color={color}
+                            />
+                        ),
+                    }}
+                />
+
+                {/* Analytics */}
+
+                <Drawer.Screen
+                    name="analytics"
+                    options={{
+                        title: "Analytics",
+                        drawerIcon: ({ color, size }) => (
+                            <Ionicons
+                                name="bar-chart-outline"
+                                size={size}
+                                color={color}
+                            />
+                        ),
+                    }}
+                />
+          
+                <Drawer.Screen
+                    name="inventory"
+                    options={{
+                        title: "Inventory",
+                        drawerIcon: ({ color, size }) => (
+                            <Ionicons
+                                name="cube-outline"
+                                size={size}
+                                color={color}
+                            />
                         ),
                     }}
                 />
 
                 <Drawer.Screen
+                    name="coupons"
+                    options={{
+                        title: "Coupons",
+                        drawerIcon: ({ color, size }) => (
+                            <Ionicons
+                                name="pricetag-outline"
+                                size={size}
+                                color={color}
+                            />
+                        ),
+                    }}
+                />
+
+                <Drawer.Screen
+                    name="reviews"
+                    options={{
+                        title: "Reviews",
+                        drawerIcon: ({ color, size }) => (
+                            <Ionicons
+                                name="star-outline"
+                                size={size}
+                                color={color}
+                            />
+                        ),
+                    }}
+                />
+                      <Drawer.Screen
+                    name="reports"
+                    options={{
+                        title: "Reports",
+                        drawerIcon: ({ color, size }) => (
+                            <Ionicons
+                                name="document-text-outline"
+                                size={size}
+                                color={color}
+                            />
+                        ),
+                    }}
+                />
+                {/* Hidden Screens */}
+
+                <Drawer.Screen
                     name="settings/profile"
                     options={{
-                        title: "Profile",
-                        drawerIcon: ({ color, size }) => (
-                            <Ionicons name="person-outline" size={size} color={color} />
-                        ),
+                        drawerItemStyle: {
+                            display: "none",
+                        },
                     }}
                 />
 
                 <Drawer.Screen
                     name="settings/security"
                     options={{
-                        title: "Security",
-                        drawerIcon: ({ color, size }) => (
-                            <Ionicons name="shield-checkmark-outline" size={size} color={color} />
-                        ),
+                        drawerItemStyle: {
+                            display: "none",
+                        },
                     }}
                 />
 
                 <Drawer.Screen
                     name="settings/notification"
                     options={{
-                        title: "Notifications",
-                        drawerIcon: ({ color, size }) => (
-                            <Ionicons name="notifications-outline" size={size} color={color} />
-                        ),
+                        drawerItemStyle: {
+                            display: "none",
+                        },
                     }}
                 />
 
                 <Drawer.Screen
                     name="settings/language"
                     options={{
-                        title: "Language",
-                        drawerIcon: ({ color, size }) => (
-                            <Ionicons name="globe-outline" size={size} color={color} />
-                        ),
+                        drawerItemStyle: {
+                            display: "none",
+                        },
                     }}
                 />
 
                 <Drawer.Screen
                     name="settings/helpcenter"
                     options={{
-                        title: "Help Center",
-                        drawerIcon: ({ color, size }) => (
-                            <Ionicons name="help-circle-outline" size={size} color={color} />
-                        ),
+                        drawerItemStyle: {
+                            display: "none",
+                        },
                     }}
                 />
-
-                {/* Hidden Screens */}
 
                 <Drawer.Screen
                     name="OrderDetails"
                     options={{
-                        drawerItemStyle: { display: "none" }, headerShown: false,
+                        drawerItemStyle: {
+                            display: "none",
+                        },
+                        headerShown: false,
                     }}
                 />
 
                 <Drawer.Screen
                     name="CustomerDetails"
                     options={{
-                        drawerItemStyle: { display: "none" }, headerShown: false,
+                        drawerItemStyle: {
+                            display: "none",
+                        },
+                        headerShown: false,
                     }}
                 />
 
                 <Drawer.Screen
                     name="products/add"
                     options={{
-                        drawerItemStyle: { display: "none" }, headerShown: false,
+                        drawerItemStyle: {
+                            display: "none",
+                        },
+                        headerShown: false,
                     }}
                 />
 
                 <Drawer.Screen
                     name="products/edit"
-                    options={{ drawerItemStyle: { display: "none" }, headerShown: false, }}
+                    options={{
+                        drawerItemStyle: {
+                            display: "none",
+                        },
+                        headerShown: false,
+                    }}
                 />
             </Drawer>
         </GestureHandlerRootView>

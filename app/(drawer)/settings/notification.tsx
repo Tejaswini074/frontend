@@ -1,2 +1,2 @@
-import NotificationsScreen from "@/src/screens/settings/NotificationPage";
+import NotificationsScreen from "@/src/screens/Account/NotificationPage";
 export default NotificationsScreen;

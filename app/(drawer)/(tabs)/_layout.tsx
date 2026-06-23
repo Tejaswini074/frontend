@@ -1,21 +1,19 @@
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import React from "react";
-import { useColorScheme } from "@/hooks/use-color-scheme";
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === "dark";
-
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
-          height: 65,
+          height: 70,
           paddingBottom: 8,
           paddingTop: 8,
-          backgroundColor: isDark ? "#111827" : "#FFFFFF",
+          backgroundColor: "#FFFFFF",
+          borderTopWidth: 1,
+          borderTopColor: "#E5E7EB",
+          elevation: 10,
         },
         tabBarActiveTintColor: "#2563EB",
         tabBarInactiveTintColor: "#94A3B8",
@@ -26,8 +24,11 @@ export default function TabLayout() {
         name="dashboard"
         options={{
           title: "Home",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home-outline" size={size} color={color} />
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? "home" : "home-outline"}
+              size={size} color={color}
+            />
           ),
         }}
       />
@@ -36,8 +37,11 @@ export default function TabLayout() {
         name="ProductList"
         options={{
           title: "Products",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="cube-outline" size={size} color={color} />
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? "cube" : "cube-outline"}
+              size={size} color={color}
+            />
           ),
         }}
       />
@@ -46,8 +50,11 @@ export default function TabLayout() {
         name="OrdersList"
         options={{
           title: "Orders",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="receipt-outline" size={size} color={color} />
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? "receipt" : "receipt-outline"}
+              size={size} color={color}
+            />
           ),
         }}
       />
@@ -56,18 +63,24 @@ export default function TabLayout() {
         name="customer"
         options={{
           title: "Customers",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="people-outline" size={size} color={color} />
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? "people" : "people-outline"}
+              size={size} color={color}
+            />
           ),
         }}
       />
 
       <Tabs.Screen
-        name="settings"
+        name="account"
         options={{
-          title: "Settings",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="settings-outline" size={size} color={color} />
+          title: "Account",
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? "person-circle" : "person-circle-outline"}
+              size={size} color={color}
+            />
           ),
         }}
       />

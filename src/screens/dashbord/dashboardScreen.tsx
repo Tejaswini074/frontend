@@ -5,6 +5,7 @@ import React, { useEffect, useState } from "react";
 import { RefreshControl, Alert, } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { api } from "../../services/api";
+import { useDashboard } from "../../hooks/useDashboard";
 
 
 type DashboardStats = {
@@ -17,6 +18,12 @@ type DashboardStats = {
 
 export default function Dashboard() {
   const router = useRouter();
+
+  const {
+    data,
+    loading,
+    reload,
+  } = useDashboard();
   const [refreshing, setRefreshing] = useState(false);
   const [stats, setStats] = useState<DashboardStats>({
     totalOrders: 0,
@@ -77,7 +84,7 @@ export default function Dashboard() {
           </Text>
 
           <Text style={styles.revenueAmount}>
-            ₹{stats.totalRevenue.toLocaleString()}
+            ₹{data.totalRevenue.toLocaleString()}
           </Text>
 
           <Text style={styles.revenueGrowth}>
@@ -96,7 +103,7 @@ export default function Dashboard() {
           <Ionicons name="receipt-outline" size={30} color="#2563EB" />
 
           <Text style={styles.statNumber}>
-            {stats.totalOrders}
+            {data.totalOrders}
           </Text>
 
           <Text style={styles.statLabel}>
@@ -108,7 +115,7 @@ export default function Dashboard() {
           <Ionicons name="cube-outline" size={30} color="#10B981" />
 
           <Text style={styles.statNumber}>
-            {stats.totalProducts}
+            {data.totalProducts}
           </Text>
 
           <Text style={styles.statLabel}>
@@ -122,7 +129,7 @@ export default function Dashboard() {
           <Ionicons name="people-outline" size={30} color="#F59E0B" />
 
           <Text style={styles.statNumber}>
-            {stats.totalCustomers}
+            {data.totalCustomers}
           </Text>
 
           <Text style={styles.statLabel}>
@@ -134,7 +141,7 @@ export default function Dashboard() {
           <Ionicons name="time-outline" size={30} color="#EF4444" />
 
           <Text style={styles.statNumber}>
-            {stats.pendingOrders}
+            {data.pendingOrders}
           </Text>
 
           <Text style={styles.statLabel}>
@@ -148,6 +155,55 @@ export default function Dashboard() {
         Quick Actions
       </Text>
 
+      <Text style={styles.sectionTitle}>
+        Recent Orders
+      </Text>
+
+      {data?.recentOrders?.map((item: any) => (
+        <View
+          key={item.id}
+          style={styles.orderCard}
+        >
+          <View>
+            <Text style={styles.orderId}>
+              {item.orderId}
+            </Text>
+
+            <Text>
+              {item.customer}
+            </Text>
+          </View>
+
+          <View>
+            <Text style={styles.orderAmount}>
+              ₹{item.total}
+            </Text>
+
+            <Text>
+              {item.status}
+            </Text>
+          </View>
+        </View>
+      ))}
+
+      <Text style={styles.sectionTitle}>
+  Low Stock Products
+</Text>
+
+{data?.lowStockProducts?.map((item:any) => (
+  <View
+    key={item.id}
+    style={styles.stockCard}
+  >
+    <Text style={styles.stockName}>
+      {item.name}
+    </Text>
+
+    <Text style={styles.stockQty}>
+      {item.stock} left
+    </Text>
+  </View>
+))}
       <View style={styles.actionsContainer}>
         <TouchableOpacity style={styles.actionCard} onPress={() => router.push("/(drawer)/(tabs)/ProductList")}        >
           <Ionicons name="cube-outline" size={34} color="#2563EB" />
@@ -170,7 +226,7 @@ export default function Dashboard() {
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.actionCard} onPress={() => router.push("/(drawer)/customer")}        >
+        <TouchableOpacity style={styles.actionCard} onPress={() => router.push("/(drawer)/(tabs)/customer")}        >
           <Ionicons name="people-outline" size={34} color="#EF4444" />
           <Text style={styles.actionText}>
             Customers
@@ -350,7 +406,41 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "space-between",
-  },
+  },orderCard: {
+  backgroundColor:"#FFF",
+  padding:16,
+  borderRadius:16,
+  marginBottom:10,
+  flexDirection:"row",
+  justifyContent:"space-between",
+},
+
+orderId:{
+  fontWeight:"700",
+},
+
+orderAmount:{
+  fontWeight:"700",
+  color:"#2563EB",
+},
+
+stockCard:{
+  backgroundColor:"#FFF7ED",
+  padding:16,
+  borderRadius:16,
+  marginBottom:10,
+  flexDirection:"row",
+  justifyContent:"space-between",
+},
+
+stockName:{
+  fontWeight:"600",
+},
+
+stockQty:{
+  color:"#EF4444",
+  fontWeight:"700",
+},
 
 
 });

@@ -1,9 +1,10 @@
 import React from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
-
+import ScreenHeader from "../../components/ScreenHeader"
 export default function LanguageScreen() {
   return (
     <View style={styles.container}>
+      <ScreenHeader />
       <Text style={styles.title}>Language</Text>
 
       <TouchableOpacity style={styles.card}>

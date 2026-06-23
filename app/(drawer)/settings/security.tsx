@@ -1,2 +1,2 @@
-import SecurityScreen from "@/src/screens/settings/SecurityPage";
+import SecurityScreen from "@/src/screens/Account/SecurityPage";
 export default SecurityScreen;

@@ -11,24 +11,16 @@ export default function Index() {
       const value = await AsyncStorage.getItem("isLoggedIn");
       setIsLoggedIn(value === "true");
     };
-
     checkLogin();
   }, []);
 
   if (isLoggedIn === null) {
     return (
-      <View
-        style={{
-          flex: 1,
-          justifyContent: "center",
-          alignItems: "center",
-        }}
-      >
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center", }}      >
         <ActivityIndicator size="large" color="#2563EB" />
       </View>
     );
   }
-
   return (
     <Redirect
       href={

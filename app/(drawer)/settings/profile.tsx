@@ -1,2 +1,2 @@
-import ProfileScreen from "@/src/screens/settings/ProfilePage";
+import ProfileScreen from "@/src/screens/Account/ProfilePage";
 export default ProfileScreen;

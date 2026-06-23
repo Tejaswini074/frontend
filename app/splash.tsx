@@ -1,15 +1,13 @@
 import React, { useEffect } from "react";
-import { View, Text, StyleSheet, ActivityIndicator, StatusBar } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { View, Text, StyleSheet, ActivityIndicator, StatusBar, Image, } from "react-native";
 import { useRouter } from "expo-router";
-
-export default function SplashScreen() {
+export default function splash() {
   const router = useRouter();
 
   useEffect(() => {
     const timer = setTimeout(() => {
       router.replace("/(auth)/login");
-    }, 2000);
+    }, 8000);
 
     return () => clearTimeout(timer);
   }, [router]);
@@ -19,10 +17,14 @@ export default function SplashScreen() {
       <StatusBar barStyle="light-content" backgroundColor="#1D4ED8" />
 
       <View style={styles.logoContainer}>
-        <Ionicons name="bag-handle-outline" size={72} color="#2563EB" />
+        <Image
+          source={require("../assets/images/splash-icon.png")}
+          style={styles.logo}
+          resizeMode="contain"
+        />
       </View>
 
-      <Text style={styles.title}>Picker E-Commerce</Text>
+      <Text style={styles.title}> E-Commerce</Text>
       <Text style={styles.subtitle}>Admin dashboard for inventory, orders, and customers</Text>
 
       <ActivityIndicator size="large" color="#2563EB" style={styles.loader} />
@@ -50,6 +52,10 @@ const styles = StyleSheet.create({
     shadowRadius: 20,
     elevation: 8,
     marginBottom: 24,
+  },
+  logo: {
+    width: 100,
+    height: 100,
   },
   title: {
     fontSize: 28,

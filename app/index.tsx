@@ -1,3 +1,2 @@
-import SplashScreen from "@/src/screens/SplashScreen";
 
-export default SplashScreen;
+export { default } from "./splash";

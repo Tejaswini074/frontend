@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { View, Text, Switch, StyleSheet } from "react-native";
+import ScreenHeader from "../../components/ScreenHeader"
 
 export default function NotificationsScreen() {
   const [orders, setOrders] = useState(true);
@@ -7,6 +8,7 @@ export default function NotificationsScreen() {
 
   return (
     <View style={styles.container}>
+      <ScreenHeader />
       <Text style={styles.title}>Notifications</Text>
 
       <View style={styles.row}>

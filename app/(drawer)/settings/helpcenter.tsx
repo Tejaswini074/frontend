@@ -1,2 +1,2 @@
-import HelpCenterScreen from "../../../src/screens/settings/HelpcenterPage"; 
+import HelpCenterScreen from "../../../src/screens/Account/HelpcenterPage"; 
 export default HelpCenterScreen;

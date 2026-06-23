@@ -15,7 +15,7 @@ export default function LoginScreen() {
     try {
       await loginApi(email, password);
       await AsyncStorage.setItem("isLoggedIn", "true");
-      router.replace("/(drawer)/dashboard");
+      router.replace("/(drawer)/(tabs)/dashboard");
     } catch {
       alert("Unable to login");
     }
@@ -26,8 +26,7 @@ export default function LoginScreen() {
       <View className="w-full max-w-md bg-white p-6 rounded-3xl shadow-xl border border-slate-200">
         <Image
           source={{
-            uri: "https://images.unsplash.com/photo-1536305030013-4c6ecc5a4d8d?auto=format&fit=crop&w=160&q=80",
-          }}
+            uri: "https://www.magnific.com/free-photo/computer-security-with-login-password-padlock_34131578.htm#fromView=keyword&page=1&position=0&uuid=340a894d-2c6d-4286-a67b-aad947830c77&query=Login",}}
           className="w-28 h-28 self-center mb-5 rounded-3xl"
         />
         <Text className="text-3xl font-bold mb-2 text-center text-slate-900"> Admin</Text>
